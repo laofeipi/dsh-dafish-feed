@@ -1,7 +1,23 @@
 # Changelog
 
-All notable changes to `dsh-wallpaper-feed` (market name `laofeipi/dsh-dafish-feed`).
+All notable changes to `dsh-dafish-feed` (formerly `dsh-wallpaper-feed`; market name `laofeipi/dsh-dafish-feed`).
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow semver.
+
+## [0.7.0] - 2027-01-01
+
+### Changed
+- **Package renamed** `dsh-wallpaper-feed` → `dsh-dafish-feed` so market name, package name and
+  settings display name all read `dafish-feed`. Bundle patch row id is `dafish-feed`.
+- Health endpoints report version 0.7.0.
+
+### Migration (existing profiles)
+- Install the new tarball (`pnpm add <dsh-dafish-feed-0.7.0.tgz>`), then in the profile manifest
+  replace the `dsh.profile.bundles` entry and the `cordis.patch.yml` row **in the same batch**:
+  `dsh-wallpaper-feed` → `dsh-dafish-feed`, row id `wallpaper-feed` → `dafish-feed`.
+  Hot-reload via `set_plugin include:dafish-feed` off→on; remove the old dependency afterwards.
+- Rollback: `pnpm add <dsh-wallpaper-feed-0.6.0.tgz>` and swap both names back.
+- Feed contract unchanged: port 5715, `/feed`, `/feed.js`, `/health`; GUI port `/x-wallpaper/*`.
+  Wallpaper clients need no change.
 
 ## [0.6.0] - 2026-12-30
 

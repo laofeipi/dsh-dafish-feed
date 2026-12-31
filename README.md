@@ -1,4 +1,4 @@
-# dsh-wallpaper-feed
+# dsh-dafish-feed（v0.7.0 起包名；旧名 dsh-wallpaper-feed）
 
 大肥鱼 Wallpaper Engine 壁纸的本地联动 feed。**只读、零依赖、匿名路由**。
 
@@ -57,7 +57,7 @@ iframe 导航也被 CEF 本地拦（实测请求根本不到服务器）。所�
 
 ## 安装 / 回滚
 
-安装：profile `package.json` 加 `"dsh-wallpaper-feed": "file:<工作区>/dsh-wallpaper-feed"`
+安装：profile `package.json` 加 `"dsh-dafish-feed": "file:<工作区>/dsh-dafish-feed"`
 并列入 `dsh.profile.bundles`（或由 plugin_manager install_bundle 完成）。
 回滚：从 bundles 与 dependencies 移除该条目后重启宿主；路由随之消失，壁纸自动退静态。
 

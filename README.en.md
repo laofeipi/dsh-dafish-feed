@@ -1,4 +1,4 @@
-# dsh-wallpaper-feed (dsh-dafish-feed)
+# dsh-dafish-feed (package name since v0.7.0; formerly dsh-wallpaper-feed)
 
 Read-only local bridge between a DeepSeek Harness (DSH) instance and a Wallpaper Engine
 web wallpaper ("Dafish · Deep-Sea Bridge"). Zero dependencies, anonymous routes, no writes.
@@ -54,7 +54,7 @@ timetable/agenda/countdowns stay empty and the wallpaper shows its built-in fall
 OPTIONS/405/404, HEAD, agenda filter+sort, missing-agenda degradation, referer gate,
 write-method rejection, countdowns bad-row skipping).
 
-Install: add `"dsh-wallpaper-feed": "file:<path>/dsh-wallpaper-feed"` to the profile
+Install: add `"dsh-dafish-feed": "file:<path>/dsh-dafish-feed"` to the profile
 `package.json` and list it in `dsh.profile.bundles`, or install from the DSH plugin market
 once listed. Rollback: remove the entry and restart the host; routes disappear and the
 wallpaper degrades to static mode.

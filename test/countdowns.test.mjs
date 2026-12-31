@@ -1,4 +1,4 @@
-// 零依赖重要日期测试（v0.6.0 / 壁纸 v1.2 R6）：临时工作区 + 假 ctx。
+// 零依赖重要日期测试（v0.6.0 引入 / 壁纸 v1.2 R6；v0.7.0 起包名 dsh-dafish-feed）：临时工作区 + 假 ctx。
 // 与 schedule.test 同样的跨文件限制：--test-isolation=none 同进程下 env 可能不生效，
 // 默认逐文件独立进程跑是绿的。
 import { test } from 'node:test'
