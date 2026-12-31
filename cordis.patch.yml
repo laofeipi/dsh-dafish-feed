@@ -1,5 +1,6 @@
-# Bundle layer for dsh-wallpaper-feed, applied when the package is listed in a profile's
+# Bundle layer for dsh-wallpaper-feed (display name dafish-feed), applied when the package
+# is listed in a profile's
 # dsh.profile.bundles. One host-plane row: the feed route lives on the host webServer.
 - insert:
-    - id: wallpaper-feed
+    - id: dafish-feed
       name: dsh-wallpaper-feed

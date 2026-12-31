@@ -1,4 +1,4 @@
-# dsh-wallpaper-feed
+# dsh-wallpaper-feed（显示名 dafish-feed / 市场名 laofeipi/dsh-dafish-feed）
 
 大肥鱼 Wallpaper Engine 壁纸的本地联动 feed。**只读、零依赖、匿名路由**。
 

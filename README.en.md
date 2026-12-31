@@ -1,4 +1,4 @@
-# dsh-wallpaper-feed (dsh-dafish-feed)
+# dsh-wallpaper-feed (display name dafish-feed; market name laofeipi/dsh-dafish-feed)
 
 Read-only local bridge between a DeepSeek Harness (DSH) instance and a Wallpaper Engine
 web wallpaper ("Dafish · Deep-Sea Bridge"). Zero dependencies, anonymous routes, no writes.

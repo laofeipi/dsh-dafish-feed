@@ -3,6 +3,13 @@
 All notable changes to `dsh-wallpaper-feed` (market name `laofeipi/dsh-dafish-feed`).
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow semver.
 
+## [Unreleased]
+
+### Changed
+- User-visible name unified to `dafish-feed`: bundle patch row id and plugin `name` export
+  (package name stays `dsh-wallpaper-feed`, market/repo name stays `laofeipi/dsh-dafish-feed`).
+  Migration for existing profiles: swap the profile patch row id and the bundle insert id together.
+
 ## [0.6.0] - 2026-12-30
 
 First public release (GitHub Release + prebuilt tarball; submitted to awesome-dsh-plugin).
