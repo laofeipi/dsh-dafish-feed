@@ -4,11 +4,13 @@
 
 ## 路由
 
-- `GET /x-wallpaper/feed` → `{v,ts,source,state,task,sessions,classes,schedule,countdowns}`
+- `GET /x-wallpaper/feed` → `{v,ts,source,state,task,sessions,classes,schedule,classesTomorrow,scheduleTomorrow,countdowns}`
   - `state`: `work`（有会话回合开着）/ `slack`
   - `task`: `{title,running,since}`，标题取会话标题，兜底 JOURNAL 最后标题
   - `sessions`: 最近 3 个会话缓存的 `{title,running,lastPromptAt}`
   - `classes`: 今天课表 `[{period,cls}]`（`小鲸的房间/工作/课表/timetable.json`）
+  - `classesTomorrow` / `scheduleTomorrow`（v0.9.0）：明日课表/活日程，本地钟算明天，
+    过滤与坏行规则同今日字段；供壁纸「晚 N 点切明日安排」使用
   - `schedule`: 今日活日程 `[{label,start?,end?,state?}]`（`小鲸的房间/工作/日程/schedule.json`，
     对话里让小鲸代写维护；`date` 缺省每天重复、`date=YYYY-MM-DD` 只当天；按 start 排序、坏行跳过）
   - `countdowns`: 重要日期 `[{label,date}]`（`小鲸的房间/工作/日程/countdowns.json`，v0.6.0 起；
@@ -19,6 +21,32 @@
   - 载荷里的 `<` 转义为 `\u003c`，防标题内容闭合 script 标签。
 - `GET /x-wallpaper/health` → `{ok:true,name,version}`
 - CORS `*`，`Cache-Control: no-store`，支持 HEAD / OPTIONS。
+
+## 选歌助手（v0.8.0，仅 Windows）
+
+壁纸网页（WE 的 CEF）没有原生文件对话框桥，手填绝对路径又太麻烦；插件代弹一个本机对话框：
+
+- `GET /x-wallpaper/pick` → `{ok:true,paths:[绝对路径,…]}` 或 `{ok:false,cancelled:true}` / `{ok:false,error}`
+- `GET /x-wallpaper/pick.js` → JSONP：`window.__dshWallpaperPick&&window.__dshWallpaperPick(<同载荷>);`
+  （loopback 口同路径 `/pick`、`/pick.js` 也提供，供 file:// 页经典 script 调用）
+- 实现：spawn 本机 PowerShell 跑随包 `lib/pick-file.ps1`（STA + OpenFileDialog，多选，
+  过滤 音频|*.mp3;*.flac;*.wav;*.ogg;*.m4a|所有文件|*.*），stdout 一行 JSON。
+- 单飞：同时只允许一个对话框（重复请求 `{ok:false,busy:true}`）；180s 无人理睬自动 kill 回 error。
+- 闸门与 feed 相同：loopback + Referer（空/file:///loopback 放行）；**只弹对话框、不写任何文件**，
+  选中的路径只回给请求页，由壁纸自己决定播不播。非 Windows 平台回 `{ok:false,error}`。
+- 测试注入：`DSH_WALLPAPER_PICK_FAKE` 指向一个输出同形 JSON 的脚本/命令，单测不弹真对话框。
+
+## 本机音频代理（v0.10.0）
+
+WE 的 CEF 不放行 `file://` 子资源：壁纸页里给 `<audio>` 填本机绝对路径会 error→静默回退内置
+（表现为"选了歌还是播原来的"）。插件代读用户自己的音频文件，按 Range 流式回给壁纸：
+
+- `GET /x-wallpaper/audio?p=<绝对路径>`（loopback 口同路径 `/audio`）→ 200 全量 / 206 分段 /
+  400 相对路径 / 403 非音频扩展名或超 200MB / 404 不存在 / 416 越界 Range；HEAD 只带头。
+- 扩展名白名单：mp3/flac/wav/ogg/m4a/aac/opus；`Accept-Ranges: bytes`、`Cache-Control: no-store`。
+- 闸门同 feed：loopback + Referer（空/file:///loopback 放行）。**只读流式，不写任何文件**；
+  读的就是请求页自己报上来的本机路径，等价于用户本人在资源管理器里双击它。
+- 壁纸侧：绝对路径与 `file://` 一律转成代理 URL（只编码一次），`http(s)` 直链原样；拖拽仍走 blob。
 
 ## WE 专用只读口（默认 127.0.0.1:5715）
 
@@ -35,8 +63,9 @@ iframe 导航也被 CEF 本地拦（实测请求根本不到服务器）。所�
 
 ## 测试
 
-`node --test`（零依赖 node:test，13 条：JSONP 包裹/匿名 JSON/OPTIONS·405·404/HEAD/日程过滤排序/日程缺失降级/
-5715 口 file:// referer 放行/外部 referer 403 与 loopback 放行/写方法 405 与 404/重要日期坏行跳过与缺省）。
+`node --test`（零依赖 node:test，18 条：JSONP 包裹/匿名 JSON/OPTIONS·405·404/HEAD/日程过滤排序/日程缺失降级/
+5715 口 file:// referer 放行/外部 referer 403 与 loopback 放行/写方法 405 与 404/重要日期坏行跳过与缺省/
+pick 取消·busy·FAKE 路径·非 Windows 降级·JSONP 包裹）。
 
 ## 数据来源（A 层，全部只读文件）
 
@@ -54,6 +83,7 @@ iframe 导航也被 CEF 本地拦（实测请求根本不到服务器）。所�
 - `DSH_WALLPAPER_SESSIONS`：会话缓存目录
 - `DSH_WALLPAPER_PORT`：WE 只读口端口（默认 5715）
 - `DSH_WALLPAPER_NO_PORT`：设 1 不启动只读口（单测假 ctx 用）
+- `DSH_WALLPAPER_PICK_FAKE`：选歌助手的假执行体（单测/无 Windows 环境用）
 
 ## 安装 / 回滚
 
