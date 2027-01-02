@@ -81,5 +81,5 @@ test('feed 与 health 不受 pick 影响', async () => {
   const j = JSON.parse(res.body)
   assert.equal(j.ok, true)
   assert.equal(j.name, name)
-  assert.equal(j.version, '0.9.0')
+  assert.equal(j.version, '0.10.0')
 })
