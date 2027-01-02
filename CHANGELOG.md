@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.0
+- 新增选歌助手：`GET /x-wallpaper/pick`（JSON）与 `/x-wallpaper/pick.js`（JSONP），loopback 口同样提供 `/pick`、`/pick.js`。
+  收到请求才在本机弹 Windows 文件对话框（PowerShell STA + OpenFileDialog，多选音频），回 `{paths:[绝对路径]}`；
+  取消/空选回 `[]`；180s 超时收掉；同一时刻只允许一个对话框；不写任何文件。
+- 随包附带 `lib/pick-file.ps1`（files 增加 `lib/**/*.ps1`）。
+- 测试：`DSH_WALLPAPER_PICK_FAKE` 注入路径供单测，不真弹对话框；新增 test/pick.test.mjs 5 条，全套 18/18。
+- 壁纸侧配套（wallpaper v1.3）：拖拽即播、槽位接受 http(s) 直链、「选歌…」按钮经 JSONP 取路径进会话曲单。
+
 All notable changes to `dsh-dafish-feed` (formerly `dsh-wallpaper-feed`; market name `laofeipi/dsh-dafish-feed`).
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow semver.
 
